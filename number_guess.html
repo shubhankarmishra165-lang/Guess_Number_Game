@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous"/>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js" integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV" crossorigin="anonymous"></script>
+    <style>
+
+.bg-container {
+  background-color: #246db6;
+  height: 100vh;
+}
+
+.guess-game-img {
+  width: 100%;
+}
+
+.game-description {
+  color: #323f4b;
+  font-family: "Roboto";
+  font-size: 24px;
+  font-weight: 500;
+  margin-top: 20px;
+}
+
+.guess-bg-container {
+  background-color: #246db6;
+  padding-top: 30px;
+  padding-bottom: 30px;
+}
+
+.guess-heading {
+  color: white;
+  font-family: "Roboto";
+  font-size: 34px;
+  font-weight: bold;
+}
+
+.guess-number-image {
+  width: 50px;
+}
+
+.user-input {
+  text-align: center;
+  color: #1f2933;
+  font-family: "Roboto";
+  font-size: 30px;
+  font-weight: 500;
+  width: 300px;
+  padding: 10px;
+}
+
+.game-result {
+  color: #ffffff;
+  font-family: "Roboto";
+  font-size: 24px;
+  font-weight: 500;
+  padding: 10px;
+}
+
+.check-guess {
+  width: 170px;
+  border-radius: 5px;
+  margin: 20px;
+  padding: 10px;
+}
+@media only screen and(max-width:650px){
+  body{
+    text-align: center;
+  }
+}
+    </style>
+  </head>
+  <body>
+    <div class="container-fluid bg-container">
+      <div class="row bg-white">
+        <div class="col-12 col-md-6 m-auto bg-white pt-5 pb-5">
+          <img
+            class="guess-game-img"
+            src="https://d2clawv67efefq.cloudfront.net/ccbp-dynamic-webapps/guess-game-img.png"
+          />
+          <p class="text-center game-description">
+            Find out the right number between 1 to 100
+          </p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-12 guess-bg-container text-center">
+          <h1 class="guess-heading">
+            Guess The Number
+            <img
+              class="guess-number-image"
+              src="https://d2clawv67efefq.cloudfront.net/ccbp-dynamic-webapps/guess-number-img.png"
+            />
+          </h1>
+          <input type="text" class="user-input" id="userInput" />
+          <div>
+            <button class="btn btn-info check-guess" onclick="checkGuess()">
+              Check
+            </button>
+          </div>
+          <p class="game-result" id="gameResult"></p>
+        </div>
+      </div>
+    </div>
+    <script>
+        let userinput=document.getElementById("userInput");
+        let resultGame=document.getElementById("gameResult");
+        let rannum=Math.ceil(Math.random()*100);
+        function checkGuess(){
+            let guessvalue =  parseInt(userinput.value);
+            if (guessvalue >rannum){
+                if (guessvalue>100){
+                resultGame.textContent="Your input should be in between 1 to 100...";
+                resultGame.style.backgroundColor="blue";
+             }
+             else{
+                resultGame.textContent="You are too High!!,Tyr Again.";
+                resultGame.style.backgroundColor="gray";
+             }
+            }
+            else if(guessvalue<rannum){
+                resultGame.textContent="You are too Low!!,Tyr Again.";
+                resultGame.style.backgroundColor="#1e217c";
+
+            }
+            else if(guessvalue===rannum){
+                resultGame.textContent="You Got currect no...!!";
+                resultGame.style.backgroundColor="green";
+
+            }
+            else{
+                resultGame.textContent="Invalid input...Try Again!!";
+                resultGame.style.backgroundColor="red";
+            }
+
+        }
+    </script>
+  </body>
+</html>
